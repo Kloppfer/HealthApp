@@ -1,0 +1,58 @@
+:root {
+  --accent: #1f7a5c;
+  --accent-soft: #e3f1ec;
+  --bg: #f6f7f5;
+  --card: #ffffff;
+  --text: #1b1f1d;
+  --muted: #6b736f;
+  --border: #e2e5e3;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #4cc39a;
+    --accent-soft: #1d3a30;
+    --bg: #121514;
+    --card: #1c201e;
+    --text: #e8ecea;
+    --muted: #9aa39f;
+    --border: #2c3330;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { font-size: 1.6rem; margin: 0.5rem 0 0.25rem; }
+h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+a { color: inherit; text-decoration: none; }
+.app { min-height: 100dvh; display: flex; flex-direction: column; }
+.content { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 1rem 1rem 5.5rem; }
+.tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; gap: 0.25rem;
+  background: var(--card); border-top: 1px solid var(--border);
+  padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
+}
+.tabbar a { flex: 1; max-width: 160px; text-align: center; padding: 0.6rem 0.25rem; border-radius: 10px; color: var(--muted); font-weight: 500; }
+.tabbar a.active { color: var(--accent); background: var(--accent-soft); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; margin: 0.75rem 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.banner { background: var(--accent-soft); color: var(--accent); padding: 0.5rem 0.75rem; border-radius: 10px; }
+.stat-row { display: flex; justify-content: space-between; text-align: center; }
+.stat { display: flex; flex-direction: column; flex: 1; }
+.stat-value { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-label { font-size: 0.8rem; color: var(--muted); }
+.search, .form input, .form select {
+  width: 100%; padding: 0.7rem 0.8rem; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text); font-size: 1rem;
+}
+.list { list-style: none; padding: 0; margin: 0; }
+.list li a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0.25rem; border-bottom: 1px solid var(--border); }
+.form { display: grid; gap: 0.75rem; }
+.form label { display: grid; gap: 0.3rem; font-size: 0.9rem; color: var(--muted); }
+button { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 0.75rem 1rem; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.nutrients { width: 100%; border-collapse: collapse; }
+.nutrients td { padding: 0.35rem 0; border-bottom: 1px solid var(--border); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
