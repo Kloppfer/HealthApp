@@ -13,7 +13,7 @@ npm run build    # Produktions-Build nach dist/
 ```
 
 Veröffentlicht wird auf GitHub Pages nur bewusst: per Versions-Tag (`git tag v0.2.0 && git push --tags`)
-oder manuell über „Run workflow“ im Actions-Tab. So werden keine Actions-Minuten bei jedem Commit verbraucht.
+oder manuell über „Run workflow“ im Actions-Tab (so wird es derzeit gemacht). So werden keine Actions-Minuten bei jedem Commit verbraucht.
 
 ## Daten
 
