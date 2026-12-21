@@ -30,6 +30,9 @@ export interface Recipe extends SyncFields {
   ingredients: RecipeIngredient[]
   instructions?: string
   tags?: string[]
+  /** Where a built-in recipe comes from, with licence note. */
+  sourceUrl?: string
+  attribution?: string
 }
 
 export type Meal = 'breakfast' | 'lunch' | 'dinner' | 'snack'
