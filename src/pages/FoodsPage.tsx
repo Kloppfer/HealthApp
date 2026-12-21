@@ -50,6 +50,11 @@ export default function FoodsPage() {
           </li>
         ))}
       </ul>
+      <p className="muted small">
+        Nährwerte: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel (BLS) 4.0,{' '}
+        <a href="https://www.blsdb.de" target="_blank" rel="noreferrer">blsdb.de</a>, Lizenz{' '}
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noreferrer">CC BY 4.0</a>.
+      </p>
     </section>
   )
 }

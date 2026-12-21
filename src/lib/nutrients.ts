@@ -6,14 +6,14 @@ export type NutrientKey =
   | 'kcal' | 'protein' | 'fat' | 'carbs' | 'sugar' | 'fiber' | 'satFat' | 'salt'
   | 'vitA' | 'vitD' | 'vitE' | 'vitK' | 'vitC' | 'vitB1' | 'vitB2' | 'niacin'
   | 'vitB6' | 'folate' | 'vitB12' | 'calcium' | 'magnesium' | 'iron' | 'zinc'
-  | 'iodine' | 'potassium' | 'sodium' | 'selenium' | 'water'
+  | 'iodine' | 'potassium' | 'sodium' | 'omega3' | 'water'
 
 export type Nutrients = Partial<Record<NutrientKey, number>>
 
 export interface NutrientInfo {
   key: NutrientKey
   label: string
-  unit: 'kcal' | 'g' | 'mg' | 'µg' | 'ml'
+  unit: 'kcal' | 'g' | 'mg' | 'µg'
   group: 'energy' | 'macro' | 'vitamin' | 'mineral'
 }
 
@@ -26,7 +26,8 @@ export const NUTRIENTS: NutrientInfo[] = [
   { key: 'sugar', label: 'davon Zucker', unit: 'g', group: 'macro' },
   { key: 'fiber', label: 'Ballaststoffe', unit: 'g', group: 'macro' },
   { key: 'salt', label: 'Salz', unit: 'g', group: 'macro' },
-  { key: 'water', label: 'Wasser', unit: 'ml', group: 'macro' },
+  { key: 'omega3', label: 'Omega-3-Fettsäuren', unit: 'g', group: 'macro' },
+  { key: 'water', label: 'Wasser', unit: 'g', group: 'macro' },
   { key: 'vitA', label: 'Vitamin A', unit: 'µg', group: 'vitamin' },
   { key: 'vitD', label: 'Vitamin D', unit: 'µg', group: 'vitamin' },
   { key: 'vitE', label: 'Vitamin E', unit: 'mg', group: 'vitamin' },
@@ -45,7 +46,6 @@ export const NUTRIENTS: NutrientInfo[] = [
   { key: 'iodine', label: 'Jod', unit: 'µg', group: 'mineral' },
   { key: 'potassium', label: 'Kalium', unit: 'mg', group: 'mineral' },
   { key: 'sodium', label: 'Natrium', unit: 'mg', group: 'mineral' },
-  { key: 'selenium', label: 'Selen', unit: 'µg', group: 'mineral' },
 ]
 
 export const NUTRIENT_BY_KEY = Object.fromEntries(NUTRIENTS.map((n) => [n.key, n])) as Record<NutrientKey, NutrientInfo>
@@ -68,7 +68,7 @@ export function referenceValues(sex: Sex, weightKg: number, kcal: number): Parti
     sugar: max(Math.round((kcal * 0.1) / 4)),
     fiber: min(30),
     salt: max(6),
-    water: min(1500),
+    omega3: min(Math.round(((kcal * 0.005) / 9) * 10) / 10),
     vitA: min(f ? 700 : 850),
     vitD: min(20),
     vitE: min(f ? 12 : 14),
@@ -87,7 +87,6 @@ export function referenceValues(sex: Sex, weightKg: number, kcal: number): Parti
     iodine: min(200),
     potassium: min(4000),
     sodium: max(2300),
-    selenium: min(f ? 60 : 70),
   }
 }
 

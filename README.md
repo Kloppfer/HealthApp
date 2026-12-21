@@ -16,9 +16,11 @@ Jeder Push auf `main` wird per GitHub Actions auf GitHub Pages veröffentlicht.
 
 ## Daten
 
-- Nährwerte: Bundeslebensmittelschlüssel (BLS) 4.0, Max Rubner-Institut. Die
-  aufbereitete Datei liegt unter `public/data/foods.json` und wird mit
-  `scripts/` aus den Originaldaten erzeugt.
+- Nährwerte: Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS),
+  Version 4.0 – Deutsche Nährstoffdatenbank. Karlsruhe.
+  DOI: 10.25826/Data20251217-134202-0, Lizenz CC BY 4.0, https://www.blsdb.de.
+  Die aufbereitete Auswahl (28 Nährstoffe) liegt unter `public/data/foods.json` und
+  wird mit `python scripts/build_foods.py <BLS_4_0_Daten_2025_DE.xlsx>` erzeugt.
 - Bedarfswerte: gerundete D-A-CH-Referenzwerte (DGE) für Erwachsene,
   siehe `src/lib/nutrients.ts`. Alle Werte sind Richtwerte zur Orientierung.
 
