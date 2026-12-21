@@ -12,7 +12,8 @@ npm run dev      # lokaler Entwicklungsserver
 npm run build    # Produktions-Build nach dist/
 ```
 
-Jeder Push auf `main` wird per GitHub Actions auf GitHub Pages veröffentlicht.
+Veröffentlicht wird auf GitHub Pages nur bewusst: per Versions-Tag (`git tag v0.2.0 && git push --tags`)
+oder manuell über „Run workflow“ im Actions-Tab. So werden keine Actions-Minuten bei jedem Commit verbraucht.
 
 ## Daten
 
