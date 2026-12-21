@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { HashRouter, NavLink, Route, Routes } from 'react-router-dom'
-import { ensureFoodData } from './lib/foodData'
+import { ensureFoodData, ensureRecipeData } from './lib/foodData'
 import TodayPage from './pages/TodayPage'
 import FoodsPage from './pages/FoodsPage'
 import FoodDetailPage from './pages/FoodDetailPage'
@@ -14,7 +14,9 @@ export default function App() {
   const [status, setStatus] = useState<string | null>(null)
 
   useEffect(() => {
-    ensureFoodData(setStatus).finally(() => setStatus(null))
+    ensureFoodData(setStatus)
+      .then(() => ensureRecipeData(setStatus))
+      .finally(() => setStatus(null))
     // Ask the browser to keep our data even when storage is tight.
     navigator.storage?.persist?.()
   }, [])

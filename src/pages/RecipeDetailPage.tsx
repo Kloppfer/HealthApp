@@ -47,7 +47,10 @@ export default function RecipeDetailPage() {
         <ul className="entries">
           {recipe.ingredients.map((ing, i) => (
             <li key={i}>
-              <span>{ing.note ?? foods?.[i]?.name ?? 'Unbekannt'}{ing.note && foods?.[i] && <span className="muted small"> ({foods[i]!.name})</span>}</span>
+              <span>
+                {ing.note ?? foods?.[i]?.name ?? 'Unbekannt'}
+                {ing.note && foods?.[i] && <span className="muted small block">≈ {foods[i]!.name}</span>}
+              </span>
               <span className="muted">{Math.round(ing.grams)} g</span>
             </li>
           ))}
@@ -60,6 +63,11 @@ export default function RecipeDetailPage() {
         <h2>Pro Portion im Vergleich zum Tagesbedarf</h2>
         <NutrientBars total={perServing} targets={targets} groups={['macro', 'vitamin', 'mineral']} />
       </div>
+      {recipe.source === 'builtin' && (
+        <p className="muted small">
+          Mengen und Nährwerte sind automatisch aus dem Rezepttext geschätzt und können abweichen. Mit „Kopieren und anpassen“ kannst du sie korrigieren.
+        </p>
+      )}
       {recipe.attribution && <p className="muted small">{recipe.attribution}</p>}
     </section>
   )

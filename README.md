@@ -22,6 +22,13 @@ oder manuell über „Run workflow“ im Actions-Tab. So werden keine Actions-Mi
   DOI: 10.25826/Data20251217-134202-0, Lizenz CC BY 4.0, https://www.blsdb.de.
   Die aufbereitete Auswahl (28 Nährstoffe) liegt unter `public/data/foods.json` und
   wird mit `python scripts/build_foods.py <BLS_4_0_Daten_2025_DE.xlsx>` erzeugt.
+- Rezepte (`public/data/recipes.json`, erzeugt mit `python scripts/build_recipes.py <wikibooks.json> <themealdb.json>`):
+  - Wikibooks-Kochbuch (https://de.wikibooks.org/wiki/Kochbuch), Autoren: Wikibooks-Beitragende,
+    Lizenz CC BY-SA 4.0. Die Rezeptdaten sind daher ebenfalls unter CC BY-SA 4.0 weitergegeben.
+  - TheMealDB (https://www.themealdb.com), englischsprachige Rezepte.
+  - Zutaten werden über `scripts/ingredients.py` den BLS-Lebensmitteln zugeordnet; Mengen und
+    Portionen sind automatisch geschätzt.
+- Barcodes: Open Food Facts (https://world.openfoodfacts.org), ODbL, Abfrage nur bei Bedarf online.
 - Bedarfswerte: gerundete D-A-CH-Referenzwerte (DGE) für Erwachsene,
   siehe `src/lib/nutrients.ts`. Alle Werte sind Richtwerte zur Orientierung.
 

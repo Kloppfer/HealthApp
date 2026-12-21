@@ -25,7 +25,7 @@ export default function RecipesPage() {
           <li key={r.id}>
             <Link to={`/recipes/${encodeURIComponent(r.id)}`}>
               <span>{r.name}</span>
-              <span className="muted small">{r.source === 'custom' ? 'eigenes' : (r.tags ?? [])[0] ?? ''}</span>
+              <span className="muted small">{r.source === 'custom' ? 'eigenes' : r.id.startsWith('rx:mdb') ? 'international' : (r.tags ?? [])[0] ?? ''}</span>
             </Link>
           </li>
         ))}

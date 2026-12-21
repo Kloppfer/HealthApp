@@ -93,3 +93,4 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .search-row { display: flex; gap: 0.5rem; }
 .search-row .ghost { white-space: nowrap; }
 .scanner { width: 100%; border-radius: 10px; background: #000; max-height: 50vh; object-fit: cover; }
+.block { display: block; }

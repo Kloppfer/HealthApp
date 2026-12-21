@@ -45,7 +45,7 @@ export default function RecipeEditPage() {
         <ul className="entries">
           {draft.ingredients.map((ing, i) => (
             <li key={i}>
-              <span>{foods[ing.foodId]?.name ?? '…'}</span>
+              <span>{foods[ing.foodId]?.name ?? '…'}{ing.note && <span className="muted small block">{ing.note}</span>}</span>
               <span className="ing-amount">
                 <input type="number" inputMode="decimal" value={ing.grams} onChange={(e) => setIng(i, { ...ing, grams: Number(e.target.value) })} /> g
                 <button className="ghost small" onClick={() => setIng(i, null)} aria-label="Entfernen">✕</button>
